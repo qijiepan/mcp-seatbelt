@@ -351,17 +351,19 @@ class MCPSeatbeltProxy:
         except BrokenPipeError:
             pass
         finally:
+            exit_code = 0
             try:
                 proc.stdin.close()
             except OSError:
                 pass
             reader_thread.join(timeout=5.0)
             try:
-                return proc.wait(timeout=5.0)
+                exit_code = proc.wait(timeout=5.0)
             except subprocess.TimeoutExpired:
                 proc.terminate()
                 try:
-                    return proc.wait(timeout=3.0)
+                    exit_code = proc.wait(timeout=3.0)
                 except subprocess.TimeoutExpired:
                     proc.kill()
-                    return proc.wait()
+                    exit_code = proc.wait()
+        return exit_code
