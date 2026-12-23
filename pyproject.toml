@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcp-seatbelt"
+version = "0.1.0"
+description = "Seat Belts for AI Agents — Zero-dependency MCP & tool-call runtime firewall, infinite-loop circuit breaker, and bidirectional secret redactor."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [
+    {name = "Alex Pan", email = "qijiepan@users.noreply.github.com"},
+]
+keywords = [
+    "mcp",
+    "model-context-protocol",
+    "ai-agents",
+    "security",
+    "firewall",
+    "guardrails",
+    "secret-redaction",
+    "circuit-breaker",
+    "claude",
+    "cursor",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/qijiepan/mcp-seatbelt"
+Repository = "https://github.com/qijiepan/mcp-seatbelt"
+Documentation = "https://qijiepan.github.io/mcp-seatbelt/"
+Issues = "https://github.com/qijiepan/mcp-seatbelt/issues"
+
+[project.scripts]
+mcp-seatbelt = "mcp_seatbelt.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

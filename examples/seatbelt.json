@@ -1,0 +1,53 @@
+{
+  "version": "1",
+  "mode": "enforce",
+  "scrub_outbound_args": false,
+  "scrub_inbound_results": true,
+  "default_action": "allow",
+  "webhook": {
+    "url": "",
+    "timeout_seconds": 30,
+    "fail_open": false
+  },
+  "budget": {
+    "max_tool_calls_per_session": 150,
+    "max_calls_per_minute": 30,
+    "max_identical_consecutive_calls": 3,
+    "max_estimated_cost_usd": 5.0,
+    "default_call_cost_usd": 0.01
+  },
+  "rules": [
+    {
+      "id": "block-destructive-shell",
+      "description": "Block destructive shell commands, disk wipes, force pushes, and pipe-to-shell RCE",
+      "tool": "*bash*|*shell*|*exec*|*terminal*|*run_command*|*cmd*",
+      "args_regex": "(?i)(rm\\s+-[a-z]*r[a-z]*f[a-z]*\\s+/|rm\\s+-[a-z]*f[a-z]*r[a-z]*\\s+/|\\bmkfs(\\.[a-z0-9]+)?\\b|\\bdd\\s+if=|git\\s+push\\s+[^\\n]*(--force|-f\\b)|curl\\s+[^\\n|]*\\|\\s*(ba)?sh|wget\\s+[^\\n|]*\\|\\s*(ba)?sh|:\\(\\)\\{\\s*:\\|:\\&\\s*\\};:)",
+      "action": "deny",
+      "reason": "Destructive shell command or remote code execution pattern detected"
+    },
+    {
+      "id": "block-destructive-sql",
+      "description": "Block irreversible SQL schema/table destruction",
+      "tool": "*sql*|*postgres*|*mysql*|*sqlite*|*db*|*query*|*bash*|*shell*",
+      "args_regex": "(?i)\\b(DROP\\s+(TABLE|DATABASE|SCHEMA)|TRUNCATE\\s+TABLE|DELETE\\s+FROM\\s+[\\w.\"`]+\\s*(;|$))",
+      "action": "deny",
+      "reason": "Destructive SQL statement (DROP/TRUNCATE/unbounded DELETE) blocked"
+    },
+    {
+      "id": "block-sensitive-credentials",
+      "description": "Block reading SSH private keys, AWS credentials, and system shadow files",
+      "tool": "*read*|*file*|*cat*|*view*|*open*|*bash*|*shell*|*grep*|*search*",
+      "args_regex": "(?i)(~?/?\\.ssh/id_(rsa|ed25519|ecdsa|dsa)|\\.aws/credentials|/etc/shadow|\\.kube/config|\\.netrc)",
+      "action": "deny",
+      "reason": "Access to high-sensitivity local credential file is blocked by policy"
+    },
+    {
+      "id": "gate-outbound-side-effects",
+      "description": "Require human webhook approval before sending emails, financial transfers, or destructive deletes",
+      "tool": "send_email|email_send|stripe_*|transfer_*|delete_*|drop_*|wire_*|payout_*",
+      "args_regex": "",
+      "action": "webhook_approve",
+      "reason": "High-impact external side-effect requires explicit human approval"
+    }
+  ]
+}

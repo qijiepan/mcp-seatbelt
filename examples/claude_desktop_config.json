@@ -1,0 +1,28 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "mcp-seatbelt",
+      "args": [
+        "wrap",
+        "--policy",
+        "/path/to/seatbelt.json",
+        "--",
+        "npx",
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/Users/you/workspace"
+      ]
+    },
+    "postgres": {
+      "command": "mcp-seatbelt",
+      "args": [
+        "wrap",
+        "--",
+        "npx",
+        "-y",
+        "@modelcontextprotocol/server-postgres",
+        "postgresql://localhost/mydb"
+      ]
+    }
+  }
+}
