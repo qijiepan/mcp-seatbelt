@@ -5,6 +5,7 @@
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](#installation)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0%20(stdlib%20only)-brightgreen.svg)](#why-mcp-seatbelt)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![qijiepan/mcp-seatbelt MCP server](https://glama.ai/mcp/servers/qijiepan/mcp-seatbelt/badges/score.svg)](https://glama.ai/mcp/servers/qijiepan/mcp-seatbelt)
 
 > **Live Interactive Browser Simulator:** [https://qijiepan.github.io/mcp-seatbelt/](https://qijiepan.github.io/mcp-seatbelt/)
 
@@ -124,6 +125,15 @@ Includes real end-to-end subprocess stdio JSON-RPC 2.0 proxy tests using a mock 
 ```bash
 python3 -m unittest discover -s tests -v
 ```
+
+---
+
+## Glama MCP Server Directory & Inspector
+
+You can inspect `mcp-seatbelt`'s server listing, security & quality score, and test JSON-RPC tool interception online via the [Glama MCP Server Directory](https://glama.ai/mcp/servers/qijiepan/mcp-seatbelt):
+
+- Browse capabilities, schema metadata, and quality score at [glama.ai/mcp/servers/qijiepan/mcp-seatbelt](https://glama.ai/mcp/servers/qijiepan/mcp-seatbelt)
+- Test MCP JSON-RPC payloads interactively using [MCP Inspector](https://glama.ai/mcp/inspector) or our [Browser Firewall Playground](https://qijiepan.github.io/mcp-seatbelt/)
 
 ---
 
